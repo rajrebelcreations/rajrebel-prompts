@@ -11,6 +11,9 @@
   (function () {
     var m = location.pathname.match(/^\/p\/([^\/]+)\/?/);
     if (m && m[1] !== "img") { location.replace("/?post=" + encodeURIComponent(decodeURIComponent(m[1]))); return; }
+    // Old addresses of the info pages (used for a few hours on 14 Nov 2026)
+    var o = location.pathname.match(/^\/(about|contact|privacy|terms)\/?$/);
+    if (o) { location.replace("/" + o[1] + ".html"); return; }
   })();
 </script>
 <style>body{margin:0;background:#07090e;color:#f3f4f6;font-family:system-ui,Arial,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:20px}a{display:inline-block;margin-top:16px;background:#f5c518;color:#1a1400;font-weight:800;padding:12px 20px;border-radius:12px;text-decoration:none}</style>
